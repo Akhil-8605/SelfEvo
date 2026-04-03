@@ -1,0 +1,177 @@
+name: SelfImprovingToolOptimizingAgentEnv
+version: "1.0.0"
+description: >
+  An OpenEnv-compliant environment where an agent iteratively improves
+  its own reasoning strategy and optimises tool usage under budget constraints.
+  The agent observes a task, selects reasoning strategies, calls tools,
+  and submits answers—receiving composite rewards for accuracy, efficiency,
+  and cost management.
+
+# ─────────────────────────────────────────────────────────────────────────────
+# State Schema
+# ─────────────────────────────────────────────────────────────────────────────
+state_schema:
+  task: string
+  task_id: string
+  task_type:
+    type: enum
+    values: [math, reasoning, coding]
+  difficulty:
+    type: enum
+    values: [easy, medium, hard]
+  current_strategy:
+    prompt_style:
+      type: enum
+      values: [direct, chain_of_thought, decompose, few_shot]
+    reasoning_depth:
+      type: int
+      range: [1, 5]
+    tool_policy:
+      type: enum
+      values: [none, as_needed, aggressive]
+  available_tools:
+    type: list
+    items:
+      name: string
+      description: string
+      cost: float
+  budget_remaining: float
+  budget_total: float
+  previous_attempts:
+    type: list
+    items:
+      step: int
+      answer: string
+      score: float
+      strategy_snapshot: object
+      tools_used: list
+      cost_incurred: float
+  step_count: int
+  done: bool
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Action Schema
+# ─────────────────────────────────────────────────────────────────────────────
+action_schema:
+  MODIFY_STRATEGY:
+    description: "Update the agent's reasoning strategy"
+    fields:
+      prompt_style:
+        type: enum
+        values: [direct, chain_of_thought, decompose, few_shot]
+        optional: true
+      reasoning_depth:
+        type: int
+        range: [1, 5]
+        optional: true
+      tool_policy:
+        type: enum
+        values: [none, as_needed, aggressive]
+        optional: true
+
+  USE_TOOL:
+    description: "Invoke a named tool, consuming budget"
+    fields:
+      tool_name:
+        type: string
+        required: true
+      tool_input:
+        type: string
+        required: true
+
+  SUBMIT_ANSWER:
+    description: "Submit the final answer for scoring and end the episode"
+    fields:
+      answer:
+        type: string
+        required: true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Reward Design
+# ─────────────────────────────────────────────────────────────────────────────
+reward_design:
+  formula: "accuracy_score + improvement_bonus - tool_cost_penalty + efficiency_bonus"
+  components:
+    accuracy_score:
+      range: [0.0, 1.0]
+      description: "Raw score from the grader (exact/fuzzy/numeric matching)"
+    improvement_bonus:
+      range: [0.0, 0.5]
+      description: "Reward for improving over previous best score (× 0.5 scale)"
+    tool_cost_penalty:
+      range: [0.0, 0.3]
+      description: "Penalty proportional to fraction of budget consumed (× 0.3 scale)"
+    efficiency_bonus:
+      range: [0.0, 0.2]
+      description: "Bonus for using fewer steps (linear decay from max steps)"
+  total_range: [-1.0, 2.0]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Tools
+# ─────────────────────────────────────────────────────────────────────────────
+tools:
+  - name: calculator
+    description: "Safe mathematical expression evaluator"
+    cost: 0.5
+  - name: python_code_executor
+    description: "Sandboxed Python code execution with stdout capture"
+    cost: 1.5
+  - name: search_tool
+    description: "Mock knowledge-base search over 15 domain topics"
+    cost: 1.0
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Tasks
+# ─────────────────────────────────────────────────────────────────────────────
+tasks:
+  easy:
+    budget: 10.0
+    count: 5
+    ids:
+      - easy_math_001
+      - easy_math_002
+      - easy_math_003
+      - easy_reasoning_001
+      - easy_coding_001
+  medium:
+    budget: 20.0
+    count: 5
+    ids:
+      - medium_math_001
+      - medium_math_002
+      - medium_reasoning_001
+      - medium_reasoning_002
+      - medium_coding_001
+  hard:
+    budget: 30.0
+    count: 5
+    ids:
+      - hard_math_001
+      - hard_coding_001
+      - hard_coding_002
+      - hard_reasoning_001
+      - hard_reasoning_002
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Environment Parameters
+# ─────────────────────────────────────────────────────────────────────────────
+env_params:
+  max_steps: 20
+  default_seed: 42
+  log_file: logs/env_log.jsonl
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Grader Modes
+# ─────────────────────────────────────────────────────────────────────────────
+grader_modes:
+  exact:
+    description: "Full credit only for exact normalised string match"
+    scores: { correct: 1.0, incorrect: 0.0 }
+  numeric:
+    description: "Numeric match within 1% relative tolerance"
+    scores: { within_1pct: 1.0, within_10pct: 0.7, wrong: 0.0 }
+  fuzzy:
+    description: "Sequence-similarity scoring"
+    scores: { similarity_95: 1.0, similarity_75: 0.7, similarity_50: 0.4, below: 0.0 }
+  composite:
+    description: "Best of numeric, fuzzy, and keyword matching"
