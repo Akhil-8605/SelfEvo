@@ -3,17 +3,12 @@ title: SelfEvo
 emoji: 🤖
 colorFrom: indigo
 colorTo: blue
-sdk: gradio
-sdk_version: "6.10.0"
-app_file: app.py
+sdk: docker
 license: mit
 tags:
   - machine-learning
-  - text-classification
-datasets:
-  - imdb
-metrics:
-  - accuracy
+  - reinforcement-learning
+  - agents
 pinned: false
 ---
 

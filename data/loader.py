@@ -121,16 +121,26 @@ def _download_trivia_qa(limit: int) -> List[Dict]:
 
 
 def _download_logiqa(limit: int) -> List[Dict]:
+    """
+    Downloads LogiQA from lucasmccabe/logiqa (public parquet dataset).
+    Falls back to empty list if unavailable — non-fatal.
+    """
     from datasets import load_dataset
-    # Use 'EleutherAI/logiqa' — standard HF dataset (not script-based)
-    try:
-        ds = load_dataset("EleutherAI/logiqa", split="train", trust_remote_code=False)
-    except Exception:
-        # fallback: try vladimiraltunin/logiqa
-        ds = load_dataset("vladimiraltunin/logiqa", split="train", trust_remote_code=False)
+    # lucasmccabe/logiqa is public and parquet-based (no legacy scripts)
+    candidates = ["lucasmccabe/logiqa", "EleutherAI/logiqa"]
+    ds = None
+    for repo in candidates:
+        try:
+            ds = load_dataset(repo, split="train", trust_remote_code=False)
+            logger.info("LogiQA loaded from %s", repo)
+            break
+        except Exception as exc:
+            logger.warning("Could not load LogiQA from %s: %s", repo, exc)
+    if ds is None:
+        logger.warning("All LogiQA sources failed — using empty fallback.")
+        return []
     samples = []
     for item in ds.select(range(min(limit, len(ds)))):
-        # Different repos use different column names
         q = item.get("query") or item.get("question") or item.get("context", "")
         options = item.get("options") or item.get("choices", [])
         label = item.get("correct_option") or item.get("label", 0)
@@ -138,7 +148,7 @@ def _download_logiqa(limit: int) -> List[Dict]:
             label_map = {"a": 0, "b": 1, "c": 2, "d": 3}
             label = label_map.get(label.lower(), 0)
         ans = options[label] if isinstance(options, list) and label < len(options) else str(label)
-        if q.strip():
+        if isinstance(q, str) and q.strip():
             samples.append({"question": q.strip(), "answer": ans, "options": options, "source": "logiqa"})
     return samples
 
@@ -303,14 +313,22 @@ def load_all(force_refresh: bool = False) -> Dict[str, Any]:
         data = _load(CACHE["trivia_qa"])
     results["trivia_qa"] = data
 
-    # ── LogiQA ───────────────────────────────────────────────────────────────
+    # ── LogiQA (non-fatal) ───────────────────────────────────────────────────
     if force_refresh or not CACHE["logiqa"].exists():
         logger.info("Downloading LogiQA from Hugging Face…")
-        data = _download_logiqa(LIMITS["logiqa"])
-        _save(CACHE["logiqa"], data)
+        try:
+            data = _download_logiqa(LIMITS["logiqa"])
+            if data:
+                _save(CACHE["logiqa"], data)
+        except Exception as exc:
+            logger.warning("LogiQA download failed, continuing without it: %s", exc)
+            data = []
     else:
         logger.info("Loading LogiQA from cache…")
-        data = _load(CACHE["logiqa"])
+        try:
+            data = _load(CACHE["logiqa"])
+        except Exception:
+            data = []
     results["logiqa"] = data
 
     # ── Build unified knowledge base ─────────────────────────────────────────

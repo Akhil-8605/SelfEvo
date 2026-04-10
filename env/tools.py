@@ -319,7 +319,7 @@ class QALookupTool(BaseTool):
 
         query_words = set(w for w in re.split(r'\W+', query) if len(w) > 3)
 
-        best_score = 0
+        best_score = 0.1
         best_pair = None
         for pair in qa_pairs:
             q_words = set(w for w in re.split(r'\W+', pair["question"].lower()) if len(w) > 3)

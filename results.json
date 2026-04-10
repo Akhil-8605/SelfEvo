@@ -1,38 +1,13 @@
 {
-  "seed": 42,
-  "total_tasks": 15,
-  "overall_avg_score": 1.0,
-  "overall_avg_reward": 1.69,
-  "by_difficulty": {
-    "easy": {
-      "count": 5,
-      "avg_score": 1.0,
-      "avg_steps": 1.0,
-      "avg_cost": 0.0,
-      "avg_reward": 1.69
-    },
-    "medium": {
-      "count": 5,
-      "avg_score": 1.0,
-      "avg_steps": 1.0,
-      "avg_cost": 0.0,
-      "avg_reward": 1.69
-    },
-    "hard": {
-      "count": 5,
-      "avg_score": 1.0,
-      "avg_steps": 1.0,
-      "avg_cost": 0.0,
-      "avg_reward": 1.69
-    }
-  },
-  "task_results": [
+  "average_score": 0.6333333333333333,
+  "n_perfect": 10,
+  "results": [
     {
       "task_id": "easy_math_001",
       "difficulty": "easy",
       "steps": 1,
-      "best_score": 1.0,
-      "total_reward": 1.69,
+      "best_score": 0.9,
+      "total_reward": 1.29,
       "budget_used": 0.0,
       "budget_total": 10.0,
       "strategy_final": {
@@ -46,8 +21,8 @@
       "task_id": "easy_math_002",
       "difficulty": "easy",
       "steps": 1,
-      "best_score": 1.0,
-      "total_reward": 1.69,
+      "best_score": 0.1,
+      "total_reward": 0.29,
       "budget_used": 0.0,
       "budget_total": 10.0,
       "strategy_final": {
@@ -61,8 +36,8 @@
       "task_id": "easy_reasoning_001",
       "difficulty": "easy",
       "steps": 1,
-      "best_score": 1.0,
-      "total_reward": 1.69,
+      "best_score": 0.9,
+      "total_reward": 1.29,
       "budget_used": 0.0,
       "budget_total": 10.0,
       "strategy_final": {
@@ -76,8 +51,8 @@
       "task_id": "easy_coding_001",
       "difficulty": "easy",
       "steps": 1,
-      "best_score": 1.0,
-      "total_reward": 1.69,
+      "best_score": 0.9,
+      "total_reward": 1.29,
       "budget_used": 0.0,
       "budget_total": 10.0,
       "strategy_final": {
@@ -91,8 +66,8 @@
       "task_id": "easy_math_003",
       "difficulty": "easy",
       "steps": 1,
-      "best_score": 1.0,
-      "total_reward": 1.69,
+      "best_score": 0.9,
+      "total_reward": 1.29,
       "budget_used": 0.0,
       "budget_total": 10.0,
       "strategy_final": {
@@ -106,8 +81,8 @@
       "task_id": "medium_math_001",
       "difficulty": "medium",
       "steps": 1,
-      "best_score": 1.0,
-      "total_reward": 1.69,
+      "best_score": 0.9,
+      "total_reward": 1.29,
       "budget_used": 0.0,
       "budget_total": 20.0,
       "strategy_final": {
@@ -121,8 +96,8 @@
       "task_id": "medium_reasoning_001",
       "difficulty": "medium",
       "steps": 1,
-      "best_score": 1.0,
-      "total_reward": 1.69,
+      "best_score": 0.1,
+      "total_reward": 0.29,
       "budget_used": 0.0,
       "budget_total": 20.0,
       "strategy_final": {
@@ -136,8 +111,8 @@
       "task_id": "medium_coding_001",
       "difficulty": "medium",
       "steps": 1,
-      "best_score": 1.0,
-      "total_reward": 1.69,
+      "best_score": 0.9,
+      "total_reward": 1.29,
       "budget_used": 0.0,
       "budget_total": 20.0,
       "strategy_final": {
@@ -151,8 +126,8 @@
       "task_id": "medium_math_002",
       "difficulty": "medium",
       "steps": 1,
-      "best_score": 1.0,
-      "total_reward": 1.69,
+      "best_score": 0.9,
+      "total_reward": 1.29,
       "budget_used": 0.0,
       "budget_total": 20.0,
       "strategy_final": {
@@ -166,8 +141,8 @@
       "task_id": "medium_reasoning_002",
       "difficulty": "medium",
       "steps": 1,
-      "best_score": 1.0,
-      "total_reward": 1.69,
+      "best_score": 0.1,
+      "total_reward": 0.29,
       "budget_used": 0.0,
       "budget_total": 20.0,
       "strategy_final": {
@@ -181,8 +156,8 @@
       "task_id": "hard_coding_001",
       "difficulty": "hard",
       "steps": 1,
-      "best_score": 1.0,
-      "total_reward": 1.69,
+      "best_score": 0.9,
+      "total_reward": 1.29,
       "budget_used": 0.0,
       "budget_total": 30.0,
       "strategy_final": {
@@ -196,8 +171,8 @@
       "task_id": "hard_reasoning_001",
       "difficulty": "hard",
       "steps": 1,
-      "best_score": 1.0,
-      "total_reward": 1.69,
+      "best_score": 0.1,
+      "total_reward": 0.29,
       "budget_used": 0.0,
       "budget_total": 30.0,
       "strategy_final": {
@@ -211,8 +186,8 @@
       "task_id": "hard_math_001",
       "difficulty": "hard",
       "steps": 1,
-      "best_score": 1.0,
-      "total_reward": 1.69,
+      "best_score": 0.9,
+      "total_reward": 1.29,
       "budget_used": 0.0,
       "budget_total": 30.0,
       "strategy_final": {
@@ -226,8 +201,8 @@
       "task_id": "hard_coding_002",
       "difficulty": "hard",
       "steps": 1,
-      "best_score": 1.0,
-      "total_reward": 1.69,
+      "best_score": 0.9,
+      "total_reward": 1.29,
       "budget_used": 0.0,
       "budget_total": 30.0,
       "strategy_final": {
@@ -241,8 +216,8 @@
       "task_id": "hard_reasoning_002",
       "difficulty": "hard",
       "steps": 1,
-      "best_score": 1.0,
-      "total_reward": 1.69,
+      "best_score": 0.1,
+      "total_reward": 0.29,
       "budget_used": 0.0,
       "budget_total": 30.0,
       "strategy_final": {
@@ -252,6 +227,5 @@
       },
       "attempts": 1
     }
-  ],
-  "elapsed_seconds": 0.01
+  ]
 }

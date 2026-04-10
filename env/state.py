@@ -92,9 +92,9 @@ class EnvironmentState:
     info: Dict[str, Any] = field(default_factory=dict)
 
     def best_score(self) -> float:
-        """Returns the highest score achieved so far."""
+        """Returns the highest score achieved so far. 0.5 if none yet."""
         if not self.previous_attempts:
-            return 0.0
+            return 0.5   # neutral — never 0.0 or 1.0
         return max(a.score for a in self.previous_attempts)
 
     def total_cost_used(self) -> float:
